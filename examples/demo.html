@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RTL Bilingual Starter — Live Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../dist/core.css">
+<style>
+  /* Demo-only styling, kept separate from the toolkit itself. */
+  body { padding-block: 2.5rem 4rem; }
+  .demo-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-block-end: 2rem; }
+  .demo-switch { display: inline-flex; border: 1px solid var(--bx-border); border-radius: 99px; overflow: hidden; }
+  .demo-switch button { border: 0; background: transparent; padding: 0.5rem 1rem; font: inherit; cursor: pointer; color: var(--bx-muted); }
+  .demo-switch button.is-active { background: var(--bx-accent); color: #fff; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-block: 0 0.5rem; }
+  .lead { color: var(--bx-muted); margin-block-start: 0; }
+  .note { font-size: 0.85rem; color: var(--bx-muted); }
+  code { background: var(--bx-surface); padding: 0.1em 0.4em; border-radius: 5px; }
+</style>
+</head>
+<body>
+<div class="bx-container">
+
+  <div class="demo-head">
+    <strong data-i18n="brand">RTL Bilingual Starter</strong>
+    <div class="demo-switch" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en">English</button>
+      <button type="button" data-set-lang="ar" lang="ar">العربية</button>
+    </div>
+  </div>
+
+  <h1 data-i18n="title">One stylesheet. Two directions. Zero overrides.</h1>
+  <p class="lead" data-i18n="lead">
+    This entire page flips between English and Arabic with no mirrored CSS file.
+    Switch the language above and watch the layout, alignment, accent bars, and icons mirror correctly.
+  </p>
+
+  <div class="bx-grid bx-stack" style="margin-block-start:2rem">
+    <div class="bx-card">
+      <h3 data-i18n="c1.h">Logical properties</h3>
+      <p data-i18n="c1.p">Built on <code>margin-inline</code>, <code>padding-inline-start</code>, and <code>border-inline-start</code> — never left or right.</p>
+    </div>
+    <div class="bx-card">
+      <h3 data-i18n="c2.h">Bidi isolation</h3>
+      <p data-i18n="c2.p">Phone numbers and IDs like <span class="bx-ltr">+92 321 8680620</span> stay correct inside Arabic text.</p>
+    </div>
+    <div class="bx-card">
+      <h3 data-i18n="c3.h">Typography aware</h3>
+      <p data-i18n="c3.p">Arabic automatically gets a Naskh font and a looser line height for legibility.</p>
+    </div>
+  </div>
+
+  <div class="bx-stack" style="margin-block-start:2.5rem;max-width:420px">
+    <div>
+      <label class="bx-label" for="nm" data-i18n="form.name">Your name</label>
+      <input class="bx-field" id="nm" data-i18n-ph="form.name.ph" placeholder="Type your name">
+    </div>
+    <a class="bx-btn" href="#" data-i18n="form.cta">
+      <span data-i18n="form.cta.text">Continue</span>
+      <svg class="bx-icon-forward" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+
+  <p class="note" style="margin-block-start:3rem" data-i18n="footer">
+    Demo of the RTL Bilingual Starter toolkit · built by Saad Sohail · devify.digital
+  </p>
+
+</div>
+
+<script src="../dist/langswitch.js"></script>
+<script>
+  BilingualStarter.init({
+    default: 'en',
+    rtlLangs: ['ar'],
+    dict: {
+      ar: {
+        'brand': 'حزمة البداية ثنائية اللغة',
+        'title': 'ملف أنماط واحد. اتجاهان. بلا تكرار.',
+        'lead': 'هذه الصفحة كاملة تتحوّل بين الإنجليزية والعربية دون أي ملف CSS معكوس. بدّل اللغة في الأعلى وراقب كيف ينعكس التخطيط والمحاذاة والأشرطة والأيقونات بشكل صحيح.',
+        'c1.h': 'الخصائص المنطقية',
+        'c1.p': 'مبنية على <code>margin-inline</code> و<code>padding-inline-start</code> و<code>border-inline-start</code>، لا يمين ولا يسار.',
+        'c2.h': 'عزل الاتجاه',
+        'c2.p': 'أرقام الهواتف والمعرّفات مثل <span class="bx-ltr">+92 321 8680620</span> تبقى صحيحة داخل النص العربي.',
+        'c3.h': 'واعية بالطباعة',
+        'c3.p': 'يحصل النص العربي تلقائيًا على خط نسخي وارتفاع سطر أوسع لوضوح أفضل.',
+        'form.name': 'اسمك',
+        'form.cta.text': 'متابعة',
+        'footer': 'عرض توضيحي لحزمة البداية ثنائية اللغة · من إعداد سعد سهيل · devify.digital'
+      }
+    }
+  });
+
+  // Demonstrate the public event hook + placeholder translation.
+  var phMap = { en: 'Type your name', ar: 'اكتب اسمك' };
+  function applyPlaceholder(lang){
+    var el = document.getElementById('nm');
+    if (el) el.placeholder = phMap[lang] || phMap.en;
+  }
+  document.addEventListener('bx:langchange', function (e) { applyPlaceholder(e.detail.lang); });
+  applyPlaceholder('en');
+</script>
+</body>
+</html>
