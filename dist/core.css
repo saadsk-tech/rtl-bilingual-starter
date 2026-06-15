@@ -1,0 +1,159 @@
+/*!
+ * RTL Bilingual Starter — core.css
+ * A direction-agnostic stylesheet built entirely on CSS logical properties.
+ * The same rules render correctly in both LTR (English) and RTL (Arabic/Urdu)
+ * with no mirrored override files. Flip the document with dir="rtl" and done.
+ *
+ * Author: Saad Sohail · https://devify.digital · GPL-2.0-or-later
+ */
+
+/* ============================================================
+   1. Design tokens
+   ============================================================ */
+:root {
+  --bx-font-ltr: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bx-font-rtl: "Noto Naskh Arabic", "Amiri", "Scheherazade New", serif;
+
+  --bx-text: #1a1d23;
+  --bx-muted: #5b6472;
+  --bx-bg: #ffffff;
+  --bx-surface: #f5f6f8;
+  --bx-border: #e2e5eb;
+  --bx-accent: #1c39ec;
+
+  /* A single switch the whole system reads from. */
+  --bx-font: var(--bx-font-ltr);
+
+  --bx-radius: 10px;
+  --bx-gap: 1rem;
+  --bx-line: 1.6;
+}
+
+/* When the document is Arabic/RTL, swap the font and loosen the line height
+   (Arabic needs more vertical breathing room than Latin). */
+[dir="rtl"] {
+  --bx-font: var(--bx-font-rtl);
+  --bx-line: 1.9;
+}
+
+/* ============================================================
+   2. Base
+   ============================================================ */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--bx-font);
+  line-height: var(--bx-line);
+  color: var(--bx-text);
+  background: var(--bx-bg);
+}
+
+/* The ONE rule that powers bidirectional layout:
+   logical properties resolve to physical sides based on `dir`.
+   margin-inline-start = margin-left in LTR, margin-right in RTL. */
+
+/* ============================================================
+   3. Layout primitives (all logical, never left/right)
+   ============================================================ */
+.bx-container {
+  inline-size: min(100% - 2rem, 1100px);
+  margin-inline: auto;            /* centers in both directions */
+}
+
+.bx-stack > * + * { margin-block-start: var(--bx-gap); }
+
+.bx-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bx-gap);
+  align-items: center;
+}
+
+.bx-grid {
+  display: grid;
+  gap: var(--bx-gap);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* ============================================================
+   4. Components — note: not one left/right anywhere
+   ============================================================ */
+.bx-card {
+  background: var(--bx-surface);
+  border: 1px solid var(--bx-border);
+  border-radius: var(--bx-radius);
+  padding: 1.25rem 1.4rem;
+  /* a leading accent bar that correctly moves to the right edge in RTL */
+  border-inline-start: 3px solid var(--bx-accent);
+}
+
+.bx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.65rem;
+  padding-inline: 1.2rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--bx-accent);
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Directional icon that should point "forward" in reading order.
+   In LTR it points right; in RTL we flip it to point left. */
+.bx-btn .bx-icon-forward { transition: transform 0.15s; }
+[dir="rtl"] .bx-btn .bx-icon-forward { transform: scaleX(-1); }
+
+/* Form fields: text-align follows the writing direction automatically
+   because we use `start`, not `left`. */
+.bx-field {
+  display: block;
+  inline-size: 100%;
+  padding: 0.6rem 0.8rem;
+  text-align: start;
+  border: 1px solid var(--bx-border);
+  border-radius: var(--bx-radius);
+  font: inherit;
+}
+
+.bx-label {
+  display: block;
+  margin-block-end: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--bx-muted);
+}
+
+/* List markers sit on the correct side automatically with logical padding. */
+.bx-list {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+/* ============================================================
+   5. The few cases that genuinely need direction awareness
+   ============================================================ */
+
+/* Numbers, code, phone numbers, and Latin IDs must stay LTR even inside
+   Arabic text. Wrap them in .bx-ltr to isolate their direction. */
+.bx-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Inline Arabic inside an English sentence (or vice-versa) — isolate so
+   surrounding punctuation doesn't get reordered by the bidi algorithm. */
+.bx-bidi-isolate { unicode-bidi: isolate; }
+
+/* Decorative shadows that imply a light source should NOT mirror.
+   Most box-shadows look wrong when flipped, so keep them physical on purpose. */
+.bx-elevate {
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.25);
+}
